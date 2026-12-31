@@ -82,7 +82,7 @@ struct FileDataReader : IDataReader {
     FileDataReader(const std::string& filePath,
         const std::ios_base::openmode openFlags = std::ios::in | std::ios::binary)
         : m_filePath(filePath) {
-        utils::file_open(m_f, filePath, openFlags, true);
+        (void)utils::file_open(m_f, filePath, openFlags, true);
         m_f.exceptions(std::ios_base::iostate(0));
         m_f.clear();
     }

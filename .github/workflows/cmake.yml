@@ -1,10 +1,8 @@
 name: ciCmake
+# Runs on every push.
 on:
-  pull_request:
   push:
-    branches:
-      - main
-      - master
+  pull_request:
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
@@ -22,7 +20,7 @@ jobs:
         os:
           - windows-latest
           - ubuntu-22.04
-          - macos-12
+          - macos-latest
         compiler:
           - llvm
           - gcc

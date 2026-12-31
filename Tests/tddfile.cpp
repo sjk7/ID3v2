@@ -18,7 +18,7 @@ TEST_CASE("Checking file behaviours") {
         // REQUIRE(false);
         try {
             std::fstream f;
-            utils::file_open(f, "", std::ios::binary | std::ios::in, true);
+            (void)utils::file_open(f, "", std::ios::binary | std::ios::in, true);
         } catch (const std::system_error& e) {
             REQUIRE(e.what());
             // std::cout << e.what() << "|" << e.code() << endl;
@@ -34,7 +34,7 @@ TEST_CASE("Checking file behaviours") {
         // try opening a DIRECTORY
         std::fstream f;
         try {
-            utils::file_open(f, ".");
+            (void)utils::file_open(f, ".");
         } catch (const std::system_error& e) {
             // std::cerr << e.what() << " | " << e.code() << endl;
             const std::string s{e.what()};
@@ -59,7 +59,7 @@ TEST_CASE("Checking file behaviours") {
 #endif
         std::fstream f;
         try {
-            utils::file_open(f, filepath);
+            (void)utils::file_open(f, filepath);
         } catch (const std::system_error&) {
             // std::cout << e.what() << " | " << e.code() << endl;
         } catch (const std::exception& err) {
@@ -86,7 +86,7 @@ TEST_CASE("Checking file behaviours") {
             auto testFilePath = utils::find_file_up("testfile.bin", "ID3v2");
             REQUIRE(!testFilePath.empty());
 
-            utils::file_open(f, testFilePath.string());
+            (void)utils::file_open(f, testFilePath.string());
 
             REQUIRE(f.is_open());
             std::string data;

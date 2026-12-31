@@ -741,7 +741,6 @@ struct PictureFrame : AbstractFrame {
                     {one + "image/jpeg"}, {one + "image/jpg"}, {"image/jpeg"},
                     {"image/jpg"}, {"image/JPG"}, {"image/JPEG"}};
 
-            int ctr = 0;
             for (const auto& bad : badOnes) {
 
                 const auto& found_bad = s.find(bad);
@@ -760,7 +759,6 @@ struct PictureFrame : AbstractFrame {
                     this->malFormed = true;
                     return;
                 }
-                ++ctr;
             }
 
             throw std::runtime_error(fp
